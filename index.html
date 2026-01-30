@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Grand Pavilion | 3D Virtual Art Gallery</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: #000;
+        }
+
+        /* 1. Cinematic Entry Overlay */
+        #instructions {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            z-index: 100;
+            text-align: center;
+            transition: opacity 1s ease;
+        }
+
+        #instructions h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            letter-spacing: 8px;
+            margin-bottom: 10px;
+            color: #f1c40f;
+            /* Gallery Gold */
+        }
+
+        #instructions p {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin: 5px 0;
+        }
+
+        .btn-enter {
+            margin-top: 30px;
+            padding: 15px 40px;
+            background: transparent;
+            border: 2px solid #f1c40f;
+            color: #f1c40f;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            letter-spacing: 2px;
+        }
+
+        .btn-enter:hover {
+            background: #f1c40f;
+            color: black;
+        }
+
+        /* 2. Navigation Crosshair */
+        #crosshair {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 8px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 50;
+            border: 1px solid rgba(0, 0, 0, 0.5);
+        }
+
+        /* 3. Info Pop-up (Modal) */
+        #art-info {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            display: none;
+            /* Shown via JS when looking at art */
+            z-index: 60;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translate(-50%, 50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translate(-50%, 0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="instructions">
+        <h1>THE GRAND PAVILION</h1>
+        <p>A 3D Architectural Art Gallery Experience</p>
+        <p>Use <b>W, A, S, D</b> to Walk</p>
+        <p>Use <b>MOUSE</b> to Look Around</p>
+        <button class="btn-enter" id="enter-btn">START JOURNEY</button>
+    </div>
+
+    <div id="crosshair"></div>
+
+    <div id="art-info">
+        <h2 id="art-title" style="margin: 0; font-family: 'Playfair Display';">Artwork Name</h2>
+    </div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
