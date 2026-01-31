@@ -1,3 +1,15 @@
+// Add this at the very top of script.js
+if (!window.WebGLRenderingContext) {
+    alert("Your browser does not support WebGL. Please enable Hardware Acceleration in settings.");
+}
+
+try {
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    // ... rest of your code
+} catch (e) {
+    document.getElementById('instructions').innerHTML = "<h1>Graphics Error</h1><p>Please enable Hardware Acceleration in your browser settings to view this gallery.</p>";
+}
+
 import * as THREE from 'three';
 import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
 

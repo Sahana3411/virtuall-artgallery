@@ -4,10 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Grand Pavilion | 3D Virtual Art Gallery</title>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap"
-        rel="stylesheet">
+    <title>The Grand Pavilion | Virtual Art Gallery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
     <style>
         body {
             margin: 0;
@@ -27,11 +26,13 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            background: rgba(0, 0, 0, 0.9);
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), 
+                        url('https://images.unsplash.com/photo-1549490349-8643362247b5?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
             color: white;
             z-index: 100;
             text-align: center;
-            transition: opacity 1s ease;
         }
 
         #instructions h1 {
@@ -39,77 +40,76 @@
             font-size: 4rem;
             letter-spacing: 8px;
             margin-bottom: 10px;
-            color: #f1c40f;
-            /* Gallery Gold */
+            color: #f1c40f; /* Gallery Gold */
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
         }
 
         #instructions p {
-            font-size: 1.2rem;
-            color: #ccc;
-            margin: 5px 0;
+            font-size: 1.1rem;
+            color: #eee;
+            margin: 8px 0;
+            letter-spacing: 1px;
         }
 
         .btn-enter {
-            margin-top: 30px;
-            padding: 15px 40px;
+            margin-top: 35px;
+            padding: 18px 45px;
             background: transparent;
             border: 2px solid #f1c40f;
             color: #f1c40f;
-            font-size: 1rem;
+            font-size: 1.1rem;
             font-weight: bold;
+            text-transform: uppercase;
             cursor: pointer;
-            transition: 0.3s;
-            letter-spacing: 2px;
+            transition: all 0.4s ease;
+            letter-spacing: 3px;
         }
 
         .btn-enter:hover {
             background: #f1c40f;
             color: black;
+            box-shadow: 0 0 20px rgba(241, 196, 15, 0.4);
         }
 
-        /* 2. Navigation Crosshair */
+        /* 2. Navigation Crosshair (Targeting Reticle) */
         #crosshair {
             position: absolute;
             top: 50%;
             left: 50%;
-            width: 8px;
-            height: 8px;
-            background: rgba(255, 255, 255, 0.5);
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(0,0,0,0.8);
             border-radius: 50%;
             transform: translate(-50%, -50%);
             pointer-events: none;
             z-index: 50;
-            border: 1px solid rgba(0, 0, 0, 0.5);
         }
 
-        /* 3. Info Pop-up (Modal) */
+        /* 3. Luxury Info Panel (Hidden by default) */
         #art-info {
             position: absolute;
-            bottom: 40px;
+            bottom: 50px;
             left: 50%;
             transform: translateX(-50%);
             background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(15px);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.2);
             color: white;
-            padding: 20px 40px;
-            border-radius: 50px;
+            padding: 25px 50px;
+            border-radius: 60px;
             display: none;
-            /* Shown via JS when looking at art */
             z-index: 60;
-            animation: slideUp 0.5s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            text-align: center;
         }
 
-        @keyframes slideUp {
-            from {
-                transform: translate(-50%, 50px);
-                opacity: 0;
-            }
-
-            to {
-                transform: translate(-50%, 0);
-                opacity: 1;
-            }
+        #art-title {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #f1c40f;
         }
     </style>
 </head>
@@ -117,19 +117,20 @@
 <body>
 
     <div id="instructions">
-        <h1>THE GRAND PAVILION</h1>
-        <p>A 3D Architectural Art Gallery Experience</p>
-        <p>Use <b>W, A, S, D</b> to Walk</p>
-        <p>Use <b>MOUSE</b> to Look Around</p>
-        <button class="btn-enter" id="enter-btn">START JOURNEY</button>
+        <h1>VIRTUAL ART GALLERY</h1>
+        <p>A Curated 3D Architectural Experience</p>
+        <p><b>W / A / S / D</b> &mdash; WALK</p>
+        <p><b>MOUSE</b> &mdash; LOOK AROUND</p>
+        <button class="btn-enter" id="enter-btn">Enter Pavilion</button>
     </div>
 
     <div id="crosshair"></div>
-
     <div id="art-info">
-        <h2 id="art-title" style="margin: 0; font-family: 'Playfair Display';">Artwork Name</h2>
+        <h2 id="art-title">Featured Artwork</h2>
+        <p style="margin: 5px 0 0; font-size: 0.9rem; opacity: 0.8;">Virtual Collection 2026</p>
     </div>
 
+    
     <script type="importmap">
         {
             "imports": {
